@@ -1,6 +1,6 @@
 # blink-f411
 
-Мигалка PC13 на STM32F411CE (WeAct Black Pill) на Rust без HAL — прямой доступ к регистрам через PAC.
+Мигалка PC13 на STM32F411CE (WeAct Black Pill) на Rust через PAC.
 
 ## Окружение
 
