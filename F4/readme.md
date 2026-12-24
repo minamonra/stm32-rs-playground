@@ -1,7 +1,14 @@
-# blink-f411
+# stm32-rs-playground / F4
 
-Мигалка PC13 на STM32F411CE (WeAct Black Pill) на Rust через PAC, голый цикл с тупой задержкой.
-(Работаем в VsCode).
+Эксперименты с Rust на STM32F411CE (WeAct Black Pill). Без HAL, регистры через PAC или Embassy.
+
+## Структура
+
+- `Cargo.toml` — workspace, общие зависимости.
+- `memory.x` — карта памяти F411CE: FLASH 512K @ `0x08000000`, RAM 128K @ `0x20000000`.
+- `.cargo/config.toml` — target `thumbv7em-none-eabihf`, runner `probe-rs`, линковка `-Tlink.x`.
+- `00_blink/` — мигалка PC13 на PAC (`stm32f4`), без async. Прямой доступ к регистрам, как в CMSIS.
+- `blink-f411-embassy/` — мигалка PC13 на Embassy: `embassy-executor`, `embassy-stm32`, `embassy-time`, `defmt` через RTT. Пока в `.gitignore`.
 
 ## Окружение
 
@@ -10,77 +17,36 @@
 winget install Rustlang.Rustup
 ```
 
-Установка MSVC Build Tools (нужен `link.exe`):
+MSVC Build Tools (нужен `link.exe`):
 ```
 winget install --id Microsoft.VisualStudio.2022.BuildTools --override "--passive --wait --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
 ```
 
-Добавление target Cortex-M4F:
+Target Cortex-M4F:
 ```
 rustup target add thumbv7em-none-eabihf
 ```
 
-Установка `probe-rs` для прошивки через DAPLink:
+`probe-rs` для прошивки через DAPLink/STLink:
 ```
 cargo install probe-rs-tools
 ```
 
-## Проект
+## Прошивка
 
+DAPLink по SWD: SWDIO (PA13), SWCLK (PA14), GND, 3.3V. Модель чипа указывается явно — `STM32F411CEUx`, DAPLink сам её не определяет.
+
+Проверка пробника:
 ```
-cargo new blink-f411
-cd blink-f411
-```
-
-`Cargo.toml`:
-```toml
-[dependencies]
-cortex-m = "0.7"
-cortex-m-rt = "0.7"
-panic-halt = "0.2"
-stm32f4 = { version = "0.15", features = ["stm32f411"] }
-
-[profile.release]
-panic = "abort"
-opt-level = "s"
+probe-rs list
 ```
 
-`memory.x`:
-```
-MEMORY
-{
-  FLASH : ORIGIN = 0x08000000, LENGTH = 512K
-  RAM   : ORIGIN = 0x20000000, LENGTH = 128K
-}
-```
-
-`.cargo/config.toml`:
-```toml
-[build]
-target = "thumbv7em-none-eabihf"
-
-[target.thumbv7em-none-eabihf]
-runner = "probe-rs download --chip STM32F411CEUx"
-rustflags = ["-C", "link-arg=-Tlink.x"]
-```
-
-`download` вместо `run` — чтобы `cargo run` прошивал и сразу выходил, не висел в ожидании Ctrl+C.
-
-`src/main.rs`: `#![no_std]`, `#![no_main]`, включение тактирования GPIOC, PC13 в output, мигание через BSRR (active low — 0 горит, 1 погашен).
-
-## Сборка и прошивка
-
+Сборка и прошивка из каталога проекта:
 ```
 cargo build --release
 cargo run --release
 ```
 
-DAPLink подключается по SWD: SWDIO (PA13), SWCLK (PA14), GND, 3.3V. Модель чипа указывается явно — `STM32F411CEUx`, DAPLink сам её не определяет.
-
-## Проверка наличия программатора
-
-```
-probe-rs list
-```
-
-Должен показаться CMSIS-DAP.
+Runner в `.cargo/config.toml`:
+- `probe-rs download` — прошил и вышел, не висит в ожидании Ctrl+C.
+- `probe-rs run` — прошил и держит соединение для RTT-логов (`defmt`). Нужен для Embassy-проекта.
