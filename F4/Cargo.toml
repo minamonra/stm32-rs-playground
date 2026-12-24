@@ -1,9 +1,10 @@
-[package]
-name = "blink-f411"
-version = "0.1.0"
-edition = "2024"
+[workspace]
+resolver = "2"
+members = [
+    "00_blink",
+]
 
-[dependencies]
+[workspace.dependencies]
 cortex-m = "0.7"
 cortex-m-rt = "0.7"
 panic-halt = "0.2"
