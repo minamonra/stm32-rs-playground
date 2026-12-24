@@ -1,6 +1,6 @@
 # blink-f411
 
-Мигалка PC13 на STM32F411CE (WeAct Black Pill) на Rust через PAC.
+Мигалка PC13 на STM32F411CE (WeAct Black Pill) на Rust через PAC, голый цикл с тупой задержкой.
 (Работаем в VsCode).
 
 ## Окружение
@@ -77,7 +77,7 @@ cargo run --release
 
 DAPLink подключается по SWD: SWDIO (PA13), SWCLK (PA14), GND, 3.3V. Модель чипа указывается явно — `STM32F411CEUx`, DAPLink сам её не определяет.
 
-## Проверка пробника
+## Проверка наличия программатора
 
 ```
 probe-rs list
