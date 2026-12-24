@@ -1,6 +1,6 @@
 # stm32-rs-playground / F4
 
-Эксперименты с Rust на STM32F411CE (WeAct Black Pill). Без HAL, регистры через PAC или Embassy.
+Эксперименты с Rust на STM32F411CE (WeAct Black Pill).
 
 ## Структура
 
@@ -8,7 +8,7 @@
 - `memory.x` — карта памяти F411CE: FLASH 512K @ `0x08000000`, RAM 128K @ `0x20000000`.
 - `.cargo/config.toml` — target `thumbv7em-none-eabihf`, runner `probe-rs`, линковка `-Tlink.x`.
 - `00_blink/` — мигалка PC13 на PAC (`stm32f4`), без async. Прямой доступ к регистрам, как в CMSIS.
-- `blink-f411-embassy/` — мигалка PC13 на Embassy: `embassy-executor`, `embassy-stm32`, `embassy-time`, `defmt` через RTT. Пока в `.gitignore`.
+
 
 ## Окружение
 
