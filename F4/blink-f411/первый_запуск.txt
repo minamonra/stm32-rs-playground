@@ -1,0 +1,986 @@
+1. Установка Rust
+# winget install Rustlang.Rustup  
+Found Rustup: the Rust toolchain installer [Rustlang.Rustup] Version 1.29.3
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://static.rust-lang.org/rustup/archive/1.29.3/x86_64-pc-windows-msvc/rustup-init.exe
+  ██████████████████████████████  12.2 MB / 12.2 MB
+Successfully verified installer hash
+Starting package install...
+Successfully installed
+
+# rustc --version                                                                    
+rustc 1.100.1 (20ddd0171 2026-11-25)
+# cargo --version                            
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+# rustup --version                       
+rustup 1.29.3 (edbc831ce 2026-11-02)
+info: This is the version for the rustup toolchain manager, not the rustc compiler.
+info: the currently active `rustc` version is `rustc 1.100.1 (20ddd0171 2026-11-25)`
+
+2. Установка MSVC Build Tools
+Rust на Windows по умолчанию использует MSVC-тулчейн, которому нужен link.exe. Без него cargo install падает с ошибкой linker link.exe not found.
+
+# winget install --id Microsoft.VisualStudio.2022.BuildTools --override "--passive --wait --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+Found Visual Studio BuildTools 2022 [Microsoft.VisualStudio.2022.BuildTools] Version 17.14.47
+This application is licensed to you by its owner.
+Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Downloading https://download.microsoft.com/download/8a6bab7a-9b95-4f2e-a959-007365cb3d37/4d08b177-c0d6-4be8-bb36-12e202b63a4b/vs_BuildTools.exe
+  ██████████████████████████████  4.26 MB / 4.26 MB
+Successfully verified installer hash
+Starting package install...
+Successfully installed
+
+3. Добавление target для Cortex-M4F
+#  rustup target add thumbv7em-none-eabihf
+info: downloading component rust-std
+rust-std-thumbv7em-none-eabihf installed                       13.32 MiB    
+
+4. Установка probe-rs (прошивка через DAPLink|STLink)
+# cargo install probe-rs-tools
+    Updating crates.io index
+  Downloaded probe-rs-tools v0.32.0                                                                                                                             
+  Downloaded 1 crate (327.4KiB) in 1.50s                                                                                                                        
+  Installing probe-rs-tools v0.32.0
+    Updating crates.io index
+warning: package `pin-project-lite v0.2.16` in Cargo.lock is yanked in registry `crates-io`                                                                     
+warning: package `spin v0.9.8` in Cargo.lock is yanked in registry `crates-io`                                                                                  
+warning: package `chacha20 v0.10.1` in Cargo.lock is yanked in registry `crates-io`
+    Updating crates.io index                                                                                                                                    
+  Downloaded Inflector v0.11.4                                                                                                                                  
+  Downloaded aho-corasick v1.1.4                                                                                                                                
+  Downloaded allocator-api2 v0.2.21                                                                                                                             
+  Downloaded anstyle v1.0.14                                                                                                                                    
+  Downloaded anstyle-parse v1.0.0                                                                                                                               
+  Downloaded anstyle-wincon v3.0.11                                                                                                                             
+  Downloaded anstream v1.0.0                                                                                                                                    
+  Downloaded anstyle-query v1.1.5                                                                                                                               
+  Downloaded approx v0.5.1                                                                                                                                      
+  Downloaded autocfg v1.5.0                                                                                                                                     
+  Downloaded bincode v2.0.1                                                                                                                                     
+  Downloaded async-io v2.6.0                                                                                                                                    
+  Downloaded anyhow v1.0.103                                                                                                                                    
+  Downloaded bincode_derive v2.0.1                                                                                                                              
+  Downloaded bitflags v2.13.0                                                                                                                                   
+  Downloaded block-buffer v0.10.4                                                                                                                               
+  Downloaded bitvec v1.1.1                                                                                                                                      
+  Downloaded block-buffer v0.12.0                                                                                                                               
+  Downloaded bs58 v0.5.1                                                                                                                                        
+  Downloaded bytemuck_derive v1.10.2                                                                                                                            
+  Downloaded bytes v1.11.1                                                                                                                                      
+  Downloaded bytemuck v1.24.0                                                                                                                                   
+  Downloaded byteorder v1.5.0                                                                                                                                   
+  Downloaded castaway v0.2.4                                                                                                                                    
+  Downloaded cargo_metadata v0.23.1                                                                                                                             
+  Downloaded ansi-width v0.1.0                                                                                                                                  
+  Downloaded bitfield v0.19.4                                                                                                                                   
+  Downloaded bitfield-macros v0.19.4                                                                                                                            
+  Downloaded ansi-parser v0.9.1                                                                                                                                 
+  Downloaded bumpalo v3.19.1                                                                                                                                    
+  Downloaded cargo-platform v0.3.2                                                                                                                              
+  Downloaded bytesize v2.4.2                                                                                                                                    
+  Downloaded capstone v0.14.0                                                                                                                                   
+  Downloaded cargo-config2 v0.1.44                                                                                                                              
+  Downloaded by_address v1.2.1                                                                                                                                  
+  Downloaded camino v1.2.2                                                                                                                                      
+  Downloaded cfg-if v1.0.4                                                                                                                                      
+  Downloaded clap_builder v4.6.2                                                                                                                                
+  Downloaded clap_derive v4.6.1                                                                                                                                 
+  Downloaded cobs v0.3.0                                                                                                                                        
+  Downloaded colorchoice v1.0.4                                                                                                                                 
+  Downloaded concurrent-queue v2.5.0                                                                                                                            
+  Downloaded const-oid v0.10.2                                                                                                                                  
+  Downloaded colored v3.1.1                                                                                                                                     
+  Downloaded cpufeatures v0.3.0                                                                                                                                 
+  Downloaded crossbeam-utils v0.8.21                                                                                                                            
+  Downloaded cpp_demangle v0.5.1                                                                                                                                
+  Downloaded crc32fast v1.5.0                                                                                                                                   
+  Downloaded crossterm_winapi v0.9.1                                                                                                                            
+  Downloaded crossbeam-channel v0.5.15                                                                                                                          
+  Downloaded crypto-common v0.1.7                                                                                                                               
+  Downloaded crypto-common v0.2.1                                                                                                                               
+  Downloaded darling_core v0.20.11                                                                                                                              
+  Downloaded crossterm v0.29.0                                                                                                                                  
+  Downloaded darling_macro v0.20.11                                                                                                                             
+  Downloaded defmt-parser v1.0.0                                                                                                                                
+  Downloaded deranged v0.5.8                                                                                                                                    
+  Downloaded derive_more v2.1.1                                                                                                                                 
+  Downloaded digest v0.11.2                                                                                                                                     
+  Downloaded directories v6.0.0                                                                                                                                 
+  Downloaded document-features v0.2.12                                                                                                                          
+  Downloaded dunce v1.0.5                                                                                                                                       
+  Downloaded adler2 v2.0.1                                                                                                                                      
+  Downloaded base64 v0.22.1                                                                                                                                     
+  Downloaded cc v1.2.50                                                                                                                                         
+  Downloaded clap v4.6.2                                                                                                                                        
+  Downloaded clap_complete v4.6.7                                                                                                                               
+  Downloaded clap_lex v1.0.0                                                                                                                                    
+  Downloaded colored v2.2.0                                                                                                                                     
+  Downloaded compact_str v0.9.0                                                                                                                                 
+  Downloaded csv-core v0.1.13                                                                                                                                   
+  Downloaded data-encoding v2.9.0                                                                                                                               
+  Downloaded debugid v0.8.0                                                                                                                                     
+  Downloaded derive_more-impl v2.1.1                                                                                                                            
+  Downloaded dirs-sys v0.5.0                                                                                                                                    
+  Downloaded docsplay v0.1.3                                                                                                                                    
+  Downloaded docsplay-macros v0.1.2                                                                                                                             
+  Downloaded either v1.15.0                                                                                                                                     
+  Downloaded csv v1.4.0                                                                                                                                         
+  Downloaded cordyceps v0.3.4                                                                                                                                   
+  Downloaded embedded-io v0.6.1                                                                                                                                 
+  Downloaded funty v2.0.0                                                                                                                                       
+  Downloaded heapless v0.7.17                                                                                                                                   
+  Downloaded ident_case v1.0.1                                                                                                                                  
+  Downloaded console v0.16.4                                                                                                                                    
+  Downloaded gimli v0.29.0                                                                                                                                      
+  Downloaded arc-swap v1.7.1                                                                                                                                    
+  Downloaded foldhash v0.2.0                                                                                                                                    
+  Downloaded heapless v0.8.0                                                                                                                                    
+  Downloaded digest v0.10.7                                                                                                                                     
+  Downloaded fast-srgb8 v1.0.0                                                                                                                                  
+  Downloaded libtest-mimic v0.8.2                                                                                                                               
+  Downloaded darling v0.20.11                                                                                                                                   
+  Downloaded escape8259 v0.5.3                                                                                                                                  
+  Downloaded convert_case v0.10.0                                                                                                                               
+  Downloaded fastrand v2.4.1                                                                                                                                    
+  Downloaded futures-util v0.3.32                                                                                                                               
+  Downloaded md-5 v0.10.6                                                                                                                                       
+  Downloaded nom v7.1.3                                                                                                                                         
+  Downloaded miette v7.6.0                                                                                                                                      
+  Downloaded linkme-impl v0.3.36                                                                                                                                
+  Downloaded mio v1.2.0                                                                                                                                         
+  Downloaded option-ext v0.2.0                                                                                                                                  
+  Downloaded indoc v2.0.7                                                                                                                                       
+  Downloaded itertools v0.15.0                                                                                                                                  
+  Downloaded urlencoding v2.1.3                                                                                                                                 
+  Downloaded parking_lot_core v0.9.12                                                                                                                           
+  Downloaded inlinable_string v0.1.15                                                                                                                           
+  Downloaded jep106 v0.3.0                                                                                                                                      
+  Downloaded lru v0.18.0                                                                                                                                        
+  Downloaded object v0.39.1                                                                                                                                     
+  Downloaded peg-macros v0.8.5                                                                                                                                  
+  Downloaded radium v0.7.0                                                                                                                                      
+  Downloaded proc-macro-crate v3.4.0                                                                                                                            
+  Downloaded chrono v0.4.42                                                                                                                                     
+  Downloaded polling v3.11.0                                                                                                                                    
+  Downloaded sharded-slab v0.1.7                                                                                                                                
+  Downloaded rustix v1.1.4                                                                                                                                      
+  Downloaded similar v2.7.0                                                                                                                                     
+  Downloaded rustversion v1.0.22                                                                                                                                
+  Downloaded slab v0.4.11                                                                                                                                       
+  Downloaded thread_local v1.1.9                                                                                                                                
+  Downloaded rmp v0.8.14                                                                                                                                        
+  Downloaded rustc_version v0.4.1                                                                                                                               
+  Downloaded smallvec v1.15.1                                                                                                                                   
+  Downloaded syn v1.0.109                                                                                                                                       
+  Downloaded ruzstd v0.8.2                                                                                                                                      
+  Downloaded termtree v1.0.0                                                                                                                                    
+  Downloaded thiserror v2.0.18                                                                                                                                  
+  Downloaded toml v0.8.23                                                                                                                                       
+  Downloaded toml_datetime v1.1.1+spec-1.1.0                                                                                                                    
+  Downloaded tinyvec v1.10.0                                                                                                                                    
+  Downloaded gimli v0.32.3                                                                                                                                      
+  Downloaded ratatui-widgets v0.3.2                                                                                                                             
+  Downloaded svd-parser v0.14.9                                                                                                                                 
+  Downloaded embedded-io v0.4.0                                                                                                                                 
+  Downloaded ryu v1.0.21                                                                                                                                        
+  Downloaded unicode-linebreak v0.1.5                                                                                                                           
+  Downloaded tracing-log v0.2.0                                                                                                                                 
+  Downloaded tracing-serde v0.2.0                                                                                                                               
+  Downloaded unicode-truncate v2.0.0                                                                                                                            
+  Downloaded unit-prefix v0.5.2                                                                                                                                 
+  Downloaded unty v0.0.4                                                                                                                                        
+  Downloaded utf8parse v0.2.2                                                                                                                                   
+  Downloaded toml_write v0.1.2                                                                                                                                  
+  Downloaded trait-variant v0.1.2                                                                                                                               
+  Downloaded uncased v0.9.10                                                                                                                                    
+  Downloaded futures-macro v0.3.32                                                                                                                              
+  Downloaded futures-task v0.3.32                                                                                                                               
+  Downloaded generic-array v0.14.7                                                                                                                              
+  Downloaded hash32 v0.2.1                                                                                                                                      
+  Downloaded hash32 v0.3.1                                                                                                                                      
+  Downloaded is_terminal_polyfill v1.70.2                                                                                                                       
+  Downloaded tracing-appender v0.2.5                                                                                                                            
+  Downloaded hex v0.4.3                                                                                                                                         
+  Downloaded itoa v1.0.16                                                                                                                                       
+  Downloaded typed-arena v2.0.2                                                                                                                                 
+  Downloaded windows-targets v0.52.6                                                                                                                            
+  Downloaded windows-link v0.2.1                                                                                                                                
+  Downloaded futures-io v0.3.32                                                                                                                                 
+  Downloaded futures-sink v0.3.32                                                                                                                               
+  Downloaded git-version-macro v0.3.9                                                                                                                           
+  Downloaded hexfloat2 v0.1.3                                                                                                                                   
+  Downloaded ihex v3.0.0                                                                                                                                        
+  Downloaded equivalent v1.0.2                                                                                                                                  
+  Downloaded fnv v1.0.7                                                                                                                                         
+  Downloaded heck v0.5.0                                                                                                                                        
+  Downloaded instability v0.3.10                                                                                                                                
+  Downloaded errno v0.3.14                                                                                                                                      
+  Downloaded git-version v0.3.9                                                                                                                                 
+  Downloaded version_check v0.9.5                                                                                                                               
+  Downloaded futures-core v0.3.32                                                                                                                               
+  Downloaded lazy_static v1.5.0                                                                                                                                 
+  Downloaded line-clipping v0.3.5                                                                                                                               
+  Downloaded tracing-core v0.1.36                                                                                                                               
+  Downloaded twox-hash v2.1.2                                                                                                                                   
+  Downloaded find-msvc-tools v0.1.5                                                                                                                             
+  Downloaded wyz v0.5.1                                                                                                                                         
+  Downloaded esp-idf-part v0.6.0                                                                                                                                
+  Downloaded itm v0.9.0-rc.1                                                                                                                                    
+  Downloaded kasuari v0.4.11                                                                                                                                    
+  Downloaded unsafe-libyaml v0.2.11                                                                                                                             
+  Downloaded uriparse v0.6.4                                                                                                                                    
+  Downloaded futures-lite v2.6.1                                                                                                                                
+  Downloaded hybrid-array v0.4.10                                                                                                                               
+  Downloaded virtue v0.0.18                                                                                                                                     
+  Downloaded encode_unicode v0.3.6                                                                                                                              
+  Downloaded uf2-decode v0.2.0                                                                                                                                  
+  Downloaded unicode-ident v1.0.22                                                                                                                              
+  Downloaded zmij v1.0.2                                                                                                                                        
+  Downloaded fxprof-processed-profile v0.8.1                                                                                                                    
+  Downloaded tracing-attributes v0.1.31                                                                                                                         
+  Downloaded typenum v1.19.0                                                                                                                                    
+  Downloaded lock_api v0.4.14                                                                                                                                   
+  Downloaded fallible-iterator v0.3.0                                                                                                                           
+  Downloaded zopfli v0.8.3                                                                                                                                      
+  Downloaded num-conv v0.2.2                                                                                                                                    
+  Downloaded encode_unicode v1.0.0                                                                                                                              
+  Downloaded libyaml-rs v0.3.0                                                                                                                                  
+  Downloaded getrandom v0.4.3                                                                                                                                   
+  Downloaded indicatif v0.18.6                                                                                                                                  
+  Downloaded unicode-segmentation v1.12.0                                                                                                                       
+  Downloaded uuid v1.24.0                                                                                                                                       
+  Downloaded figment v0.10.19                                                                                                                                   
+  Downloaded yansi v1.0.1                                                                                                                                       
+  Downloaded typed-path v0.12.3                                                                                                                                 
+  Downloaded flate2 v1.1.9                                                                                                                                      
+  Downloaded itertools v0.9.0                                                                                                                                   
+  Downloaded time-core v0.1.9                                                                                                                                   
+  Downloaded time-macros v0.2.31                                                                                                                                
+  Downloaded tinyvec_macros v0.1.1                                                                                                                              
+  Downloaded capstone-sys v0.18.0                                                                                                                               
+  Downloaded data-encoding-macro v0.1.18                                                                                                                        
+  Downloaded yaml_serde v0.10.4                                                                                                                                 
+  Downloaded indexmap v2.14.0                                                                                                                                   
+  Downloaded zerocopy-derive v0.8.54                                                                                                                            
+  Downloaded litrs v1.0.0                                                                                                                                       
+  Downloaded matchers v0.2.0                                                                                                                                    
+  Downloaded minimal-lexical v0.2.1                                                                                                                             
+  Downloaded heapless v0.9.2                                                                                                                                    
+  Downloaded hidapi v2.6.6                                                                                                                                      
+  Downloaded linkme v0.3.36                                                                                                                                     
+  Downloaded nu-ansi-term v0.50.3                                                                                                                               
+  Downloaded num-traits v0.2.19                                                                                                                                 
+  Downloaded parking_lot v0.12.5                                                                                                                                
+  Downloaded peg-runtime v0.8.5                                                                                                                                 
+  Downloaded pkg-config v0.3.32                                                                                                                                 
+  Downloaded powerfmt v0.2.0                                                                                                                                    
+  Downloaded zip v8.6.0                                                                                                                                         
+  Downloaded insta v1.48.0                                                                                                                                      
+  Downloaded palette v0.7.6                                                                                                                                     
+  Downloaded regex v1.13.1                                                                                                                                      
+  Downloaded rustc-hash v2.1.1                                                                                                                                  
+  Downloaded hashbrown v0.17.0                                                                                                                                  
+  Downloaded hashbrown v0.16.1                                                                                                                                  
+  Downloaded itertools v0.13.0                                                                                                                                  
+  Downloaded roxmltree v0.20.0                                                                                                                                  
+  Downloaded sanitize-filename v0.6.0                                                                                                                           
+  Downloaded rmp-serde v1.3.1                                                                                                                                   
+  Downloaded rustc-demangle v0.1.26                                                                                                                             
+  Downloaded libm v0.2.16                                                                                                                                       
+  Downloaded tracing-subscriber v0.3.23                                                                                                                         
+  Downloaded gdbstub v0.7.8                                                                                                                                     
+  Downloaded regex-automata v0.4.16                                                                                                                             
+  Downloaded strum_macros v0.28.0                                                                                                                               
+  Downloaded itertools v0.14.0                                                                                                                                  
+  Downloaded regex-syntax v0.8.11                                                                                                                               
+  Downloaded strum_macros v0.27.2                                                                                                                               
+  Downloaded toml_datetime v0.6.11                                                                                                                              
+  Downloaded winnow v0.7.14                                                                                                                                     
+  Downloaded winnow v1.0.0                                                                                                                                      
+  Downloaded toml_datetime v0.7.5+spec-1.1.0                                                                                                                    
+  Downloaded object v0.36.7                                                                                                                                     
+  Downloaded memchr v2.7.6                                                                                                                                      
+  Downloaded miette-derive v7.6.0                                                                                                                               
+  Downloaded once_cell v1.21.3                                                                                                                                  
+  Downloaded pin-project-lite v0.2.16                                                                                                                           
+  Downloaded ratatui v0.30.2                                                                                                                                    
+  Downloaded thiserror-impl v2.0.18                                                                                                                             
+  Downloaded unicode-width v0.2.0                                                                                                                               
+  Downloaded serde v1.0.228                                                                                                                                     
+  Downloaded memmap2 v0.9.9                                                                                                                                     
+  Downloaded quote v1.0.46                                                                                                                                      
+  Downloaded serde_core v1.0.228                                                                                                                                
+  Downloaded serialport v4.9.0                                                                                                                                  
+  Downloaded simd-adler32 v0.3.8                                                                                                                                
+  Downloaded stable_deref_trait v1.2.1                                                                                                                          
+  Downloaded static_assertions v1.1.0                                                                                                                           
+  Downloaded strsim v0.11.1                                                                                                                                     
+  Downloaded svd-rs v0.14.12                                                                                                                                    
+  Downloaded zlib-rs v0.6.0                                                                                                                                     
+  Downloaded tempfile v3.27.0                                                                                                                                   
+  Downloaded unicode-width v0.1.14                                                                                                                              
+  Downloaded tokio-util v0.7.18                                                                                                                                 
+  Downloaded zerocopy v0.8.54                                                                                                                                   
+  Downloaded serde_with v3.21.0                                                                                                                                 
+  Downloaded portable-atomic v1.12.0                                                                                                                            
+  Downloaded time v0.3.53                                                                                                                                       
+  Downloaded md-5 v0.11.0                                                                                                                                       
+  Downloaded num-integer v0.1.46                                                                                                                                
+  Downloaded gimli v0.34.0                                                                                                                                      
+  Downloaded managed v0.8.0                                                                                                                                     
+  Downloaded pear v0.2.9                                                                                                                                        
+  Downloaded postcard v1.1.3                                                                                                                                    
+  Downloaded proc-macro2 v1.0.106                                                                                                                               
+  Downloaded semver v1.0.28                                                                                                                                     
+  Downloaded serde_spanned v0.6.9                                                                                                                               
+  Downloaded shlex v1.3.0                                                                                                                                       
+  Downloaded strum v0.27.2                                                                                                                                      
+  Downloaded symlink v0.1.0                                                                                                                                     
+  Downloaded thiserror v1.0.69                                                                                                                                  
+  Downloaded thingbuf v0.1.6                                                                                                                                    
+  Downloaded num-bigint v0.4.6                                                                                                                                  
+  Downloaded pin-project-internal v1.1.10                                                                                                                       
+  Downloaded ratatui-crossterm v0.1.2                                                                                                                           
+  Downloaded spin v0.9.8                                                                                                                                        
+  Downloaded socket2 v0.6.3                                                                                                                                     
+  Downloaded tracing v0.1.44                                                                                                                                    
+  Downloaded mycelium-bitfield v0.1.5                                                                                                                           
+  Downloaded thiserror-impl v1.0.69                                                                                                                             
+  Downloaded tokio-macros v2.7.0                                                                                                                                
+  Downloaded toml v1.1.3+spec-1.1.0                                                                                                                             
+  Downloaded data-encoding-macro-internal v0.1.16                                                                                                               
+  Downloaded defmt-json-schema v0.1.0                                                                                                                           
+  Downloaded deku_derive v0.18.1                                                                                                                                
+  Downloaded parking v2.2.1                                                                                                                                     
+  Downloaded tokio v1.53.0                                                                                                                                      
+  Downloaded alterable_logger v1.0.1                                                                                                                            
+  Downloaded bitmatch v0.1.1                                                                                                                                    
+  Downloaded boolean_expression v0.3.11                                                                                                                         
+  Downloaded schemafy v0.6.0                                                                                                                                    
+  Downloaded parse_int v0.9.0                                                                                                                                   
+  Downloaded addr2line v0.27.0                                                                                                                                  
+  Downloaded probe-rs-mi v0.2.0                                                                                                                                 
+  Downloaded cobs v0.5.1                                                                                                                                        
+  Downloaded schemafy_core v0.6.0                                                                                                                               
+  Downloaded dissimilar v1.0.10                                                                                                                                 
+  Downloaded postcard-schema v0.2.5                                                                                                                             
+  Downloaded defmt-decoder v1.1.0                                                                                                                               
+  Downloaded no_std_io2 v0.8.1                                                                                                                                  
+  Downloaded rustyline-async v0.4.9                                                                                                                             
+  Downloaded deku v0.18.1                                                                                                                                       
+  Downloaded cbor-edn v0.0.6                                                                                                                                    
+  Downloaded schemafy_lib v0.6.0                                                                                                                                
+  Downloaded probe-rs-target v0.32.0                                                                                                                            
+  Downloaded postcard-rpc v0.12.1                                                                                                                               
+  Downloaded windows_x86_64_msvc v0.52.6                                                                                                                        
+  Downloaded libc v0.2.186                                                                                                                                      
+  Downloaded winapi v0.3.9                                                                                                                                      
+  Downloaded proc-macro2-diagnostics v0.10.1                                                                                                                    
+  Downloaded strum v0.28.0                                                                                                                                      
+  Downloaded pin-project v1.1.10                                                                                                                                
+  Downloaded nusb v0.2.5                                                                                                                                        
+  Downloaded serde_spanned v1.1.1                                                                                                                               
+  Downloaded scopeguard v1.2.0                                                                                                                                  
+  Downloaded serde_plain v1.0.2                                                                                                                                 
+  Downloaded serde_repr v0.1.20                                                                                                                                 
+  Downloaded ssmarshal v1.0.0                                                                                                                                   
+  Downloaded svg v0.18.0                                                                                                                                        
+  Downloaded tap v1.0.1                                                                                                                                         
+  Downloaded scroll v0.13.0                                                                                                                                     
+  Downloaded sha2 v0.11.0                                                                                                                                       
+  Downloaded pear_codegen v0.2.9                                                                                                                                
+  Downloaded palette_derive v0.7.6                                                                                                                              
+  Downloaded mutex-traits v1.0.1                                                                                                                                
+  Downloaded once_cell_polyfill v1.70.2                                                                                                                         
+  Downloaded postcard-derive v0.2.2                                                                                                                             
+  Downloaded serde_derive v1.0.228                                                                                                                              
+  Downloaded textwrap v0.16.2                                                                                                                                   
+  Downloaded peg v0.8.5                                                                                                                                         
+  Downloaded serde_yaml v0.9.34+deprecated                                                                                                                      
+  Downloaded paste v1.0.15                                                                                                                                      
+  Downloaded log v0.4.33                                                                                                                                        
+  Downloaded toml_parser v1.1.2+spec-1.1.0                                                                                                                      
+  Downloaded miniz_oxide v0.8.9                                                                                                                                 
+  Downloaded probe-rs-espressif v0.32.0                                                                                                                         
+  Downloaded toml_edit v0.22.27                                                                                                                                 
+  Downloaded toml_edit v0.23.10+spec-1.0.0                                                                                                                      
+  Downloaded maitake-sync v0.2.2                                                                                                                                
+  Downloaded serde_json v1.0.150                                                                                                                                
+  Downloaded encoding_rs v0.8.35                                                                                                                                
+  Downloaded ratatui-core v0.1.2                                                                                                                                
+  Downloaded syn v2.0.119                                                                                                                                       
+  Downloaded probe-rs-debug v0.32.0                                                                                                                             
+  Downloaded windows-sys v0.52.0                                                                                                                                
+  Downloaded windows-sys v0.61.2                                                                                                                                
+  Downloaded espflash v4.5.0                                                                                                                                    
+  Downloaded probe-rs v0.32.0                                                                                                                                   
+  Downloaded 368 crates (43.8MiB) in 21.04s (largest was `capstone-sys` at 6.5MiB)                                                                              
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.22
+   Compiling quote v1.0.46
+   Compiling serde_core v1.0.228
+   Compiling serde v1.0.228
+   Compiling cfg-if v1.0.4
+   Compiling windows-link v0.2.1
+   Compiling memchr v2.7.6
+   Compiling autocfg v1.5.0
+   Compiling thiserror v2.0.18
+   Compiling allocator-api2 v0.2.21
+   Compiling foldhash v0.2.0
+   Compiling equivalent v1.0.2
+   Compiling parking_lot_core v0.9.12
+   Compiling version_check v0.9.5
+   Compiling itoa v1.0.16
+   Compiling hashbrown v0.17.0
+   Compiling shlex v1.3.0
+   Compiling scopeguard v1.2.0
+   Compiling windows_x86_64_msvc v0.52.6
+   Compiling find-msvc-tools v0.1.5
+   Compiling windows-sys v0.61.2                                                                                                                                
+   Compiling fnv v1.0.7                                                                                                                                         
+   Compiling zmij v1.0.2                                                                                                                                        
+   Compiling crc32fast v1.5.0                                                                                                                                   
+   Compiling once_cell v1.21.3                                                                                                                                  
+   Compiling smallvec v1.15.1                                                                                                                                   
+   Compiling lock_api v0.4.14                                                                                                                                   
+   Compiling radium v0.7.0                                                                                                                                      
+   Compiling typenum v1.19.0                                                                                                                                    
+   Compiling ryu v1.0.21                                                                                                                                        
+   Compiling byteorder v1.5.0                                                                                                                                   
+   Compiling heck v0.5.0                                                                                                                                        
+   Compiling pin-project-lite v0.2.16                                                                                                                           
+   Compiling libc v0.2.186                                                                                                                                      
+   Compiling num-traits v0.2.19                                                                                                                                 
+   Compiling virtue v0.0.18                                                                                                                                     
+   Compiling stable_deref_trait v1.2.1                                                                                                                          
+   Compiling paste v1.0.15                                                                                                                                      
+   Compiling heapless v0.9.2                                                                                                                                    
+   Compiling cc v1.2.50                                                                                                                                         
+   Compiling pkg-config v0.3.32                                                                                                                                 
+   Compiling ident_case v1.0.1                                                                                                                                  
+   Compiling rustversion v1.0.22                                                                                                                                
+   Compiling futures-core v0.3.32                                                                                                                               
+   Compiling rustix v1.1.4                                                                                                                                      
+   Compiling aho-corasick v1.1.4                                                                                                                                
+   Compiling regex-syntax v0.8.11                                                                                                                               
+   Compiling unty v0.0.4                                                                                                                                        
+   Compiling syn v1.0.109                                                                                                                                       
+   Compiling strsim v0.11.1
+   Compiling libyaml-rs v0.3.0                                                                                                                                  
+   Compiling anyhow v1.0.103                                                                                                                                    
+   Compiling parking_lot v0.12.5                                                                                                                                
+   Compiling either v1.15.0                                                                                                                                     
+   Compiling base64 v0.22.1                                                                                                                                     
+   Compiling async-io v2.6.0                                                                                                                                    
+   Compiling crossbeam-utils v0.8.21                                                                                                                            
+   Compiling zerocopy v0.8.54                                                                                                                                   
+   Compiling simd-adler32 v0.3.8                                                                                                                                
+   Compiling bincode_derive v2.0.1                                                                                                                              
+   Compiling generic-array v0.14.7                                                                                                                              
+   Compiling tracing-core v0.1.36                                                                                                                               
+   Compiling adler2 v2.0.1                                                                                                                                      
+   Compiling syn v2.0.119                                                                                                                                       
+   Compiling tap v1.0.1                                                                                                                                         
+   Compiling wyz v0.5.1                                                                                                                                         
+   Compiling miniz_oxide v0.8.9                                                                                                                                 
+   Compiling hash32 v0.3.1                                                                                                                                      
+   Compiling zlib-rs v0.6.0                                                                                                                                     
+   Compiling unicode-width v0.2.0                                                                                                                               
+   Compiling funty v2.0.0                                                                                                                                       
+   Compiling winnow v1.0.0                                                                                                                                      
+   Compiling serde_json v1.0.150                                                                                                                                
+   Compiling windows-targets v0.52.6                                                                                                                            
+   Compiling hybrid-array v0.4.10                                                                                                                               
+   Compiling object v0.39.1                                                                                                                                     
+   Compiling winapi v0.3.9                                                                                                                                      
+   Compiling winnow v0.7.14                                                                                                                                     
+   Compiling toml_parser v1.1.2+spec-1.1.0                                                                                                                      
+   Compiling toml_datetime v0.7.5+spec-1.1.0                                                                                                                    
+   Compiling hidapi v2.6.6                                                                                                                                      
+   Compiling unicode-segmentation v1.12.0                                                                                                                       
+   Compiling slab v0.4.11                                                                                                                                       
+   Compiling bitvec v1.1.1                                                                                                                                      
+   Compiling twox-hash v2.1.2                                                                                                                                   
+   Compiling bytes v1.11.1                                                                                                                                      
+   Compiling ruzstd v0.8.2                                                                                                                                      
+   Compiling concurrent-queue v2.5.0                                                                                                                            
+   Compiling convert_case v0.10.0                                                                                                                               
+   Compiling windows-sys v0.52.0                                                                                                                                
+   Compiling regex-automata v0.4.16                                                                                                                             
+   Compiling indexmap v2.14.0                                                                                                                                   
+   Compiling bitflags v2.13.0                                                                                                                                   
+   Compiling log v0.4.33                                                                                                                                        
+   Compiling flate2 v1.1.9                                                                                                                                      
+   Compiling utf8parse v0.2.2                                                                                                                                   
+   Compiling static_assertions v1.1.0                                                                                                                           
+   Compiling serde_with v3.21.0                                                                                                                                 
+   Compiling darling_core v0.20.11
+   Compiling toml_edit v0.23.10+spec-1.0.0
+   Compiling semver v1.0.28
+   Compiling anstyle v1.0.14
+   Compiling lazy_static v1.5.0                                                                                                                                 
+   Compiling once_cell_polyfill v1.70.2                                                                                                                         
+   Compiling futures-io v0.3.32                                                                                                                                 
+   Compiling rustc_version v0.4.1                                                                                                                               
+   Compiling proc-macro-crate v3.4.0                                                                                                                            
+   Compiling anstyle-parse v1.0.0                                                                                                                               
+   Compiling rmp v0.8.14                                                                                                                                        
+   Compiling crypto-common v0.1.7                                                                                                                               
+   Compiling block-buffer v0.10.4                                                                                                                               
+   Compiling block-buffer v0.12.0                                                                                                                               
+   Compiling crypto-common v0.2.1                                                                                                                               
+   Compiling futures-lite v2.6.1                                                                                                                                
+   Compiling regex v1.13.1                                                                                                                                      
+   Compiling castaway v0.2.4                                                                                                                                    
+   Compiling itertools v0.13.0                                                                                                                                  
+   Compiling hashbrown v0.16.1                                                                                                                                  
+   Compiling proc-macro2-diagnostics v0.10.1                                                                                                                    
+   Compiling fallible-iterator v0.3.0                                                                                                                           
+   Compiling serde_derive v1.0.228                                                                                                                              
+   Compiling thiserror-impl v2.0.18                                                                                                                             
+   Compiling tracing-attributes v0.1.31                                                                                                                         
+   Compiling zerocopy-derive v0.8.54                                                                                                                            
+   Compiling bitfield-macros v0.19.4                                                                                                                            
+   Compiling docsplay-macros v0.1.2                                                                                                                             
+   Compiling strum_macros v0.28.0                                                                                                                               
+   Compiling tokio-macros v2.7.0                                                                                                                                
+   Compiling errno v0.3.14
+   Compiling darling_macro v0.20.11                                                                                                                             
+   Compiling polling v3.11.0                                                                                                                                    
+   Compiling pin-project-internal v1.1.10                                                                                                                       
+   Compiling darling v0.20.11                                                                                                                                   
+   Compiling derive_more-impl v2.1.1                                                                                                                            
+   Compiling is_terminal_polyfill v1.70.2                                                                                                                       
+   Compiling colorchoice v1.0.4                                                                                                                                 
+   Compiling num-conv v0.2.2                                                                                                                                    
+   Compiling instability v0.3.10                                                                                                                                
+   Compiling portable-atomic v1.12.0                                                                                                                            
+   Compiling litrs v1.0.0                                                                                                                                       
+   Compiling thiserror v1.0.69                                                                                                                                  
+   Compiling const-oid v0.10.2                                                                                                                                  
+   Compiling parking v2.2.1                                                                                                                                     
+   Compiling unicode-width v0.1.14
+   Compiling time-core v0.1.9                                                                                                                                   
+   Compiling digest v0.11.2                                                                                                                                     
+   Compiling cobs v0.5.1                                                                                                                                        
+   Compiling mio v1.2.0                                                                                                                                         
+   Compiling socket2 v0.6.3                                                                                                                                     
+   Compiling tracing v0.1.44                                                                                                                                    
+   Compiling anstyle-query v1.1.5                                                                                                                               
+   Compiling anstyle-wincon v3.0.11                                                                                                                             
+   Compiling time-macros v0.2.31                                                                                                                                
+   Compiling kasuari v0.4.11                                                                                                                                    
+   Compiling anstream v1.0.0                                                                                                                                    
+   Compiling derive_more v2.1.1                                                                                                                                 
+   Compiling crossterm_winapi v0.9.1                                                                                                                            
+   Compiling nusb v0.2.5                                                                                                                                        
+   Compiling document-features v0.2.12
+   Compiling docsplay v0.1.3                                                                                                                                    
+   Compiling tokio v1.53.0                                                                                                                                      
+   Compiling unicode-truncate v2.0.0
+   Compiling bitfield v0.19.4                                                                                                                                   
+   Compiling deku_derive v0.18.1                                                                                                                                
+   Compiling pin-project v1.1.10                                                                                                                                
+   Compiling Inflector v0.11.4                                                                                                                                  
+   Compiling strum_macros v0.27.2                                                                                                                               
+   Compiling thiserror-impl v1.0.69                                                                                                                             
+   Compiling compact_str v0.9.0                                                                                                                                 
+   Compiling digest v0.10.7                                                                                                                                     
+   Compiling heapless v0.7.17                                                                                                                                   
+   Compiling uriparse v0.6.4                                                                                                                                    
+   Compiling parse_int v0.9.0                                                                                                                                   
+   Compiling itertools v0.15.0                                                                                                                                  
+   Compiling strum v0.28.0                                                                                                                                      
+   Compiling lru v0.18.0                                                                                                                                        
+   Compiling itertools v0.14.0                                                                                                                                  
+   Compiling csv-core v0.1.13                                                                                                                                   
+   Compiling no_std_io2 v0.8.1                                                                                                                                  
+   Compiling ihex v3.0.0                                                                                                                                        
+   Compiling deranged v0.5.8                                                                                                                                    
+   Compiling indoc v2.0.7                                                                                                                                       
+   Compiling data-encoding v2.9.0                                                                                                                               
+   Compiling dunce v1.0.5                                                                                                                                       
+   Compiling serialport v4.9.0                                                                                                                                  
+   Compiling getrandom v0.4.3
+   Compiling clap_lex v1.0.0                                                                                                                                    
+   Compiling peg-runtime v0.8.5                                                                                                                                 
+   Compiling scroll v0.13.0                                                                                                                                     
+   Compiling uf2-decode v0.2.0                                                                                                                                  
+   Compiling yansi v1.0.1                                                                                                                                       
+   Compiling cpp_demangle v0.5.1                                                                                                                                
+   Compiling powerfmt v0.2.0                                                                                                                                    
+   Compiling peg-macros v0.8.5                                                                                                                                  
+   Compiling clap_builder v4.6.2                                                                                                                                
+   Compiling deku v0.18.1                                                                                                                                       
+   Compiling data-encoding-macro-internal v0.1.16                                                                                                               
+   Compiling csv v1.4.0                                                                                                                                         
+   Compiling yaml_serde v0.10.4                                                                                                                                 
+   Compiling bincode v2.0.1                                                                                                                                     
+   Compiling jep106 v0.3.0                                                                                                                                      
+   Compiling schemafy_core v0.6.0                                                                                                                               
+   Compiling rmp-serde v1.3.1                                                                                                                                   
+   Compiling schemafy_lib v0.6.0                                                                                                                                
+   Compiling strum v0.27.2                                                                                                                                      
+   Compiling probe-rs-target v0.32.0                                                                                                                            
+   Compiling ratatui-core v0.1.2                                                                                                                                
+   Compiling time v0.3.53                                                                                                                                       
+   Compiling serde_plain v1.0.2                                                                                                                                 
+   Compiling toml_datetime v0.6.11                                                                                                                              
+   Compiling serde_spanned v0.6.9                                                                                                                               
+   Compiling md-5 v0.10.6                                                                                                                                       
+   Compiling crossterm v0.29.0                                                                                                                                  
+   Compiling git-version-macro v0.3.9                                                                                                                           
+   Compiling miette-derive v7.6.0
+   Compiling bytemuck_derive v1.10.2
+   Compiling clap_derive v4.6.1
+   Compiling capstone-sys v0.18.0                                                                                                                               
+   Compiling num-integer v0.1.46                                                                                                                                
+   Compiling itertools v0.9.0                                                                                                                                   
+   Compiling hash32 v0.2.1                                                                                                                                      
+   Compiling spin v0.9.8                                                                                                                                        
+   Compiling uncased v0.9.10                                                                                                                                    
+   Compiling toml_write v0.1.2                                                                                                                                  
+   Compiling heapless v0.8.0                                                                                                                                    
+   Compiling minimal-lexical v0.2.1                                                                                                                             
+   Compiling object v0.36.7                                                                                                                                     
+   Compiling linkme-impl v0.3.36                                                                                                                                
+   Compiling camino v1.2.2                                                                                                                                      
+   Compiling cpufeatures v0.3.0                                                                                                                                 
+   Compiling sha2 v0.11.0                                                                                                                                       
+   Compiling gimli v0.34.0                                                                                                                                      
+   Compiling boolean_expression v0.3.11                                                                                                                         
+   Compiling nom v7.1.3                                                                                                                                         
+   Compiling peg v0.8.5                                                                                                                                         
+   Compiling data-encoding-macro v0.1.18                                                                                                                        
+   Compiling miette v7.6.0                                                                                                                                      
+   Compiling bytemuck v1.24.0                                                                                                                                   
+   Compiling git-version v0.3.9
+   Compiling num-bigint v0.4.6                                                                                                                                  
+   Compiling schemafy v0.6.0                                                                                                                                    
+   Compiling esp-idf-part v0.6.0                                                                                                                                
+   Compiling pear_codegen v0.2.9                                                                                                                                
+   Compiling tracing-serde v0.2.0                                                                                                                               
+   Compiling md-5 v0.11.0                                                                                                                                       
+   Compiling nu-ansi-term v0.50.3                                                                                                                               
+   Compiling clap v4.6.2                                                                                                                                        
+   Compiling cobs v0.3.0                                                                                                                                        
+   Compiling sharded-slab v0.1.7                                                                                                                                
+   Compiling gimli v0.32.3                                                                                                                                      
+   Compiling postcard-derive v0.2.2                                                                                                                             
+   Compiling futures-macro v0.3.32                                                                                                                              
+   Compiling matchers v0.2.0                                                                                                                                    
+   Compiling tracing-log v0.2.0                                                                                                                                 
+   Compiling line-clipping v0.3.5                                                                                                                               
+   Compiling toml_edit v0.22.27                                                                                                                                 
+   Compiling serde_spanned v1.1.1                                                                                                                               
+   Compiling toml_datetime v1.1.1+spec-1.1.0                                                                                                                    
+   Compiling probe-rs v0.32.0                                                                                                                                   
+   Compiling chrono v0.4.42                                                                                                                                     
+   Compiling figment v0.10.19
+   Compiling encoding_rs v0.8.35                                                                                                                                
+   Compiling thread_local v1.1.9                                                                                                                                
+   Compiling fastrand v2.4.1                                                                                                                                    
+   Compiling typed-arena v2.0.2                                                                                                                                 
+   Compiling hexfloat2 v0.1.3                                                                                                                                   
+   Compiling arc-swap v1.7.1                                                                                                                                    
+   Compiling rustc-demangle v0.1.26                                                                                                                             
+   Compiling encode_unicode v0.3.6                                                                                                                              
+   Compiling cordyceps v0.3.4                                                                                                                                   
+   Compiling unsafe-libyaml v0.2.11                                                                                                                             
+   Compiling option-ext v0.2.0                                                                                                                                  
+   Compiling mycelium-bitfield v0.1.5                                                                                                                           
+   Compiling mutex-traits v1.0.1                                                                                                                                
+   Compiling linkme v0.3.36                                                                                                                                     
+   Compiling encode_unicode v1.0.0                                                                                                                              
+   Compiling typed-path v0.12.3                                                                                                                                 
+   Compiling inlinable_string v0.1.15                                                                                                                           
+   Compiling hex v0.4.3                                                                                                                                         
+   Compiling bumpalo v3.19.1                                                                                                                                    
+   Compiling uuid v1.24.0                                                                                                                                       
+   Compiling futures-task v0.3.32                                                                                                                               
+   Compiling memmap2 v0.9.9                                                                                                                                     
+   Compiling maitake-sync v0.2.2                                                                                                                                
+   Compiling futures-util v0.3.32                                                                                                                               
+   Compiling zopfli v0.8.3
+   Compiling serde_yaml v0.9.34+deprecated                                                                                                                      
+   Compiling debugid v0.8.0                                                                                                                                     
+   Compiling cbor-edn v0.0.6                                                                                                                                    
+   Compiling console v0.16.4                                                                                                                                    
+   Compiling pear v0.2.9                                                                                                                                        
+   Compiling ssmarshal v1.0.0                                                                                                                                   
+   Compiling toml v0.8.23                                                                                                                                       
+   Compiling dirs-sys v0.5.0                                                                                                                                    
+   Compiling alterable_logger v1.0.1                                                                                                                            
+   Compiling tempfile v3.27.0                                                                                                                                   
+   Compiling addr2line v0.27.0                                                                                                                                  
+   Compiling espflash v4.5.0                                                                                                                                    
+   Compiling tracing-subscriber v0.3.23                                                                                                                         
+   Compiling toml v1.1.3+spec-1.1.0                                                                                                                             
+   Compiling postcard-schema v0.2.5                                                                                                                             
+   Compiling ratatui-widgets v0.3.2                                                                                                                             
+   Compiling postcard v1.1.3                                                                                                                                    
+   Compiling bitmatch v0.1.1                                                                                                                                    
+   Compiling probe-rs-tools v0.32.0                                                                                                                             
+   Compiling ratatui-crossterm v0.1.2                                                                                                                           
+   Compiling defmt-json-schema v0.1.0                                                                                                                           
+   Compiling svd-rs v0.14.12                                                                                                                                    
+   Compiling thingbuf v0.1.6                                                                                                                                    
+   Compiling ansi-width v0.1.0                                                                                                                                  
+   Compiling defmt-parser v1.0.0                                                                                                                                
+   Compiling colored v2.2.0                                                                                                                                     
+   Compiling trait-variant v0.1.2
+   Compiling serde_repr v0.1.20                                                                                                                                 
+   Compiling cargo-platform v0.3.2                                                                                                                              
+   Compiling crossbeam-channel v0.5.15                                                                                                                          
+   Compiling futures-sink v0.3.32                                                                                                                               
+   Compiling unicode-linebreak v0.1.5                                                                                                                           
+   Compiling dissimilar v1.0.10                                                                                                                                 
+   Compiling similar v2.7.0                                                                                                                                     
+   Compiling escape8259 v0.5.3                                                                                                                                  
+   Compiling rustc-hash v2.1.1                                                                                                                                  
+   Compiling unit-prefix v0.5.2                                                                                                                                 
+   Compiling symlink v0.1.0                                                                                                                                     
+   Compiling managed v0.8.0                                                                                                                                     
+   Compiling gimli v0.29.0                                                                                                                                      
+   Compiling roxmltree v0.20.0
+   Compiling gdbstub v0.7.8                                                                                                                                     
+   Compiling tracing-appender v0.2.5                                                                                                                            
+   Compiling indicatif v0.18.6
+   Compiling fxprof-processed-profile v0.8.1                                                                                                                    
+   Compiling libtest-mimic v0.8.2                                                                                                                               
+   Compiling insta v1.48.0                                                                                                                                      
+   Compiling svd-parser v0.14.9                                                                                                                                 
+   Compiling textwrap v0.16.2                                                                                                                                   
+   Compiling tokio-util v0.7.18                                                                                                                                 
+   Compiling postcard-rpc v0.12.1                                                                                                                               
+   Compiling defmt-decoder v1.1.0                                                                                                                               
+   Compiling cargo_metadata v0.23.1
+   Compiling rustyline-async v0.4.9                                                                                                                             
+   Compiling ratatui v0.30.2                                                                                                                                    
+   Compiling ansi-parser v0.9.1                                                                                                                                 
+   Compiling itm v0.9.0-rc.1                                                                                                                                    
+   Compiling cargo-config2 v0.1.44                                                                                                                              
+   Compiling directories v6.0.0                                                                                                                                 
+   Compiling zip v8.6.0                                                                                                                                         
+   Compiling probe-rs-mi v0.2.0
+   Compiling clap_complete v4.6.7                                                                                                                               
+   Compiling colored v3.1.1                                                                                                                                     
+   Compiling sanitize-filename v0.6.0
+   Compiling termtree v1.0.0                                                                                                                                    
+   Compiling urlencoding v2.1.3                                                                                                                                 
+   Compiling svg v0.18.0                                                                                                                                        
+   Compiling bytesize v2.4.2                                                                                                                                    
+   Compiling probe-rs-espressif v0.32.0                                                                                                                         
+   Compiling probe-rs-debug v0.32.0                                                                                                                             
+   Compiling capstone v0.14.0                                                                                                                                   
+    Finished `release` profile [optimized] target(s) in 3m 52s                                                                                                  
+  Installing C:\Users\John\.cargo\bin\cargo-embed.exe
+  Installing C:\Users\John\.cargo\bin\cargo-flash.exe
+  Installing C:\Users\John\.cargo\bin\probe-rs.exe
+   Installed package `probe-rs-tools v0.32.0` (executables `cargo-embed.exe`, `cargo-flash.exe`, `probe-rs.exe`)
+
+5. Создание проекта
+# cargo new blink-f411
+    Creating binary (application) `blink-f411` package
+note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+# cd .\blink-f411\
+# tree /F                                               
+Структура папок тома W26H2
+Серийный номер тома: 2CA2-0774
+C:.
+│   Cargo.toml
+│   
+└───src
+        main.rs
+
+6. Редактируем Cargo.toml
+[package]
+name = "blink-f411"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+cortex-m = "0.7"
+cortex-m-rt = "0.7"
+panic-halt = "0.2"
+stm32f4 = { version = "0.15", features = ["stm32f411"] }
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+
+7. Создаём memory.x
+MEMORY
+{
+  FLASH : ORIGIN = 0x08000000, LENGTH = 512K
+  RAM   : ORIGIN = 0x20000000, LENGTH = 128K
+}
+
+8. .cargo/config.toml
+PS C:\_GitHub\minamonra\stm32-rs-playground\F4\blink-f411> mkdir .cargo
+
+    Каталог: C:\_GitHub\minamonra\stm32-rs-playground\F4\blink-f411
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d----          24.12.2026    14:54                .cargo
+
+# ni .cargo/config.toml                                          
+                      
+    Каталог: C:\_GitHub\minamonra\stm32-rs-playground\F4\blink-f411\.cargo
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---          24.12.2026    14:55              0 config.toml 
+
+Кладём туда:
+[build]
+target = "thumbv7em-none-eabihf"
+
+[target.thumbv7em-none-eabihf]
+runner = "probe-rs run --chip STM32F411CEUx"
+rustflags = ["-C", "link-arg=-Tlink.x"]
+
+9. src/main.rs
+#![no_std]
+#![no_main]
+
+use cortex_m_rt::entry;
+use panic_halt as _;
+use stm32f4::stm32f411;
+
+#[entry]
+fn main() -> ! {
+    let dp = stm32f411::Peripherals::take().unwrap();
+
+    // Тактирование GPIOC (RCC_AHB1ENR, бит 2)
+    dp.RCC.ahb1enr.modify(|_, w| w.gpiocen().set_bit());
+
+    // PC13 -> output (MODER13 = 01)
+    dp.GPIOC.moder.modify(|r, w| unsafe {
+        w.bits((r.bits() & !(0b11 << 26)) | (0b01 << 26))
+    });
+
+    // Push-pull (OTYPER13 = 0)
+    dp.GPIOC.otyper.modify(|_, w| w.ot13().clear_bit());
+
+    loop {
+        // Зажечь: PC13 = 0 (active low)
+        dp.GPIOC.bsrr.write(|w| w.br13().set_bit());
+        for _ in 0..2_000_000 {
+            cortex_m::asm::nop();
+        }
+
+        // Погасить: PC13 = 1
+        dp.GPIOC.bsrr.write(|w| w.bs13().set_bit());
+        for _ in 0..2_000_000 {
+            cortex_m::asm::nop();
+        }
+    }
+}
+
+10. Сборка и прошивка
+cargo build --release
+    Updating crates.io index
+     Locking 25 packages to highest Rust 1.100.1 compatible versions                                                                                            
+      Adding bare-metal v0.2.5
+      Adding bare-metal v1.0.0
+      Adding bitfield v0.13.2
+      Adding cortex-m v0.7.10
+      Adding cortex-m-macros v0.7.8
+      Adding cortex-m-rt v0.7.7
+      Adding cortex-m-rt-macros v0.7.7
+      Adding critical-section v1.2.0
+      Adding embedded-hal v0.2.7
+      Adding embedded-hal v1.0.0
+      Adding nb v0.1.3
+      Adding nb v1.1.0
+      Adding panic-halt v0.2.0 (available: v1.0.0)
+      Adding proc-macro2 v1.0.107
+      Adding quote v1.0.47
+      Adding rustc_version v0.2.3
+      Adding semver v0.9.0
+      Adding semver-parser v0.7.0
+      Adding stm32f4 v0.15.1 (available: v0.16.0)
+      Adding syn v2.0.119
+      Adding syn v3.0.10
+      Adding unicode-ident v1.0.27
+      Adding vcell v0.1.3
+      Adding void v1.0.2
+      Adding volatile-register v0.2.2
+  Downloaded rustc_version v0.2.3                                                                                                                               
+  Downloaded bitfield v0.13.2                                                                                                                                   
+  Downloaded cortex-m v0.7.10                                                                                                                                   
+  Downloaded embedded-hal v1.0.0                                                                                                                                
+  Downloaded cortex-m-rt-macros v0.7.7                                                                                                                          
+  Downloaded nb v0.1.3                                                                                                                                          
+  Downloaded volatile-register v0.2.2                                                                                                                           
+  Downloaded bare-metal v1.0.0                                                                                                                                  
+  Downloaded cortex-m-macros v0.7.8                                                                                                                             
+  Downloaded nb v1.1.0                                                                                                                                          
+  Downloaded void v1.0.2                                                                                                                                        
+  Downloaded bare-metal v0.2.5                                                                                                                                  
+  Downloaded vcell v0.1.3                                                                                                                                       
+  Downloaded panic-halt v0.2.0                                                                                                                                  
+  Downloaded semver-parser v0.7.0                                                                                                                               
+  Downloaded critical-section v1.2.0                                                                                                                            
+  Downloaded embedded-hal v0.2.7                                                                                                                                
+  Downloaded quote v1.0.47                                                                                                                                      
+  Downloaded semver v0.9.0                                                                                                                                      
+  Downloaded cortex-m-rt v0.7.7                                                                                                                                 
+  Downloaded unicode-ident v1.0.27                                                                                                                              
+  Downloaded proc-macro2 v1.0.107                                                                                                                               
+  Downloaded syn v3.0.10                                                                                                                                        
+  Downloaded stm32f4 v0.15.1                                                                                                                                    
+  Downloaded 24 crates (5.0MiB) in 6.02s (largest was `stm32f4` at 4.3MiB)                                                                                      
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling semver-parser v0.7.0
+   Compiling cortex-m-macros v0.7.8
+   Compiling cortex-m v0.7.10
+   Compiling cortex-m-rt v0.7.7
+   Compiling nb v1.1.0
+   Compiling void v1.0.2
+   Compiling vcell v0.1.3
+   Compiling bitfield v0.13.2
+   Compiling stm32f4 v0.15.1
+   Compiling embedded-hal v1.0.0
+   Compiling critical-section v1.2.0
+   Compiling bare-metal v1.0.0
+   Compiling panic-halt v0.2.0
+   Compiling volatile-register v0.2.2                                                                                                                           
+   Compiling nb v0.1.3                                                                                                                                          
+   Compiling embedded-hal v0.2.7                                                                                                                                
+   Compiling semver v0.9.0                                                                                                                                      
+   Compiling rustc_version v0.2.3                                                                                                                               
+   Compiling bare-metal v0.2.5                                                                                                                                  
+   Compiling syn v3.0.10                                                                                                                                        
+   Compiling syn v2.0.119
+   Compiling cortex-m-rt-macros v0.7.7                                                                                                                          
+   Compiling blink-f411 v0.1.0 (C:\_GitHub\minamonra\stm32-rs-playground\F4\blink-f411)                                                                         
+    Finished `release` profile [optimized] target(s) in 24.91s
+
+#  probe-rs list                     
+The following debug probes were found:
+[0]: CMSIS-DAP_LU -- c251:f001-2:LU_2022_8888 (CMSIS-DAP)
+
+Прошить можно так:
+# probe-rs download --chip STM32F411CEUx target\thumbv7em-none-eabihf\release\blink-f411
+    Erasing ✔ 100% [####################]  16.00 KiB @  23.47 KiB/s (took 1s)
+Programming ✔ 100% [####################]   1.00 KiB @   3.13 KiB/s (took 0s)
+    Finished in 1.12s
+
+Или:
+# cargo run --release  
+Finished `release` profile [optimized] target(s) in 0.11s
+Running `probe-rs run --chip STM32F411CEUx target\thumbv7em-none-eabihf\release\blink-f411`
+Erasing ✔ 100% [####################]  16.00 KiB @  23.54 KiB/s (took 1s)
+Programming ✔ 100% [####################]   1.00 KiB @   3.13 KiB/s (took 0s)
+Finished in 1.12s
+
+Чтобы терминал сразу "отпускал" в .cargo/config.toml:
+[target.thumbv7em-none-eabihf]
+runner = "probe-rs download --chip STM32F411CEUx"
+rustflags = ["-C", "link-arg=-Tlink.x"]
