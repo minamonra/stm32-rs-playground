@@ -4,11 +4,12 @@
 
 ## Структура
 
-- `Cargo.toml` — workspace, общие зависимости.
+- `Cargo.toml` — workspace, общие зависимости (PAC и Embassy).
 - `memory.x` — карта памяти F411CE: FLASH 512K @ `0x08000000`, RAM 128K @ `0x20000000`.
 - `.cargo/config.toml` — target `thumbv7em-none-eabihf`, runner `probe-rs`, линковка `-Tlink.x`.
 - `00_blink/` — мигалка PC13 на PAC (`stm32f4`), без async. Прямой доступ к регистрам, как в CMSIS.
-
+- `01_blink_emb/` — мигалка PC13 на фреймворке Embassy (`embassy-stm32`). Одна задача, неблокирующая задержка со сном ядра (`WFE`).
+- `02_blink_btn/` — мигалка PC13 с переключением скорости (500 мс ↔ 100 мс) по кнопке `KEY` (PA0). Две параллельные `async`-задачи, опрос входа и связь через `Signal` + `select`.
 
 ## Окружение
 
