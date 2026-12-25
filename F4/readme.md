@@ -49,4 +49,4 @@ cargo run --release
 
 Runner в `.cargo/config.toml`:
 - `probe-rs download` — прошил и вышел, не висит в ожидании Ctrl+C.
-- `probe-rs run` — прошил и держит соединение для RTT-логов (`defmt`). Нужен для Embassy-проекта.
+- `probe-rs run` — прошил и держит соединение для RTT-логов (`defmt`).
