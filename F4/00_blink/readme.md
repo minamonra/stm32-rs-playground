@@ -1,52 +1,37 @@
-# stm32-rs-playground / F4
+# 00_blink
 
-Эксперименты с Rust на STM32F411CE (WeAct Black Pill). Без HAL, регистры через PAC или Embassy.
+Мигалка PC13 на STM32F411CE (WeAct Black Pill) через PAC (`stm32f4`). Без async. Голый цикл с задержкой.
 
-## Структура
+## Зависимости
 
-- `Cargo.toml` — workspace, общие зависимости.
-- `memory.x` — карта памяти F411CE: FLASH 512K @ `0x08000000`, RAM 128K @ `0x20000000`.
-- `.cargo/config.toml` — target `thumbv7em-none-eabihf`, runner `probe-rs`, линковка `-Tlink.x`.
-- `00_blink/` — мигалка PC13 на PAC (`stm32f4`), без async. Прямой доступ к регистрам, как в CMSIS.
-- `blink-f411-embassy/` — мигалка PC13 на Embassy: `embassy-executor`, `embassy-stm32`, `embassy-time`, `defmt` через RTT. Пока в `.gitignore`.
+Из workspace (`F4/Cargo.toml`):
 
-## Окружение
-
-Установка Rust:
-```
-winget install Rustlang.Rustup
+```toml
+cortex-m = "0.7"
+cortex-m-rt = "0.7"
+panic-halt = "0.2"
+stm32f4 = { version = "0.15", features = ["stm32f411"] }
 ```
 
-MSVC Build Tools (нужен `link.exe`):
-```
-winget install --id Microsoft.VisualStudio.2022.BuildTools --override "--passive --wait --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+В `00_blink/Cargo.toml` — через `workspace = true`:
+
+```toml
+[dependencies]
+cortex-m.workspace = true
+cortex-m-rt.workspace = true
+panic-halt.workspace = true
+stm32f4.workspace = true
 ```
 
-Target Cortex-M4F:
-```
-rustup target add thumbv7em-none-eabihf
-```
+## Код
 
-`probe-rs` для прошивки через DAPLink/STLink:
-```
-cargo install probe-rs-tools
-```
+`src/main.rs`: `#![no_std]`, `#![no_main]`, `#[entry]`. Включение тактирования GPIOC (`RCC.ahb1enr.gpiocen`), PC13 в output (`GPIOC.moder`, `GPIOC.otyper`), мигание через `BSRR` (`br13` — зажечь, `bs13` — погасить, active low: 0 горит, 1 погашен). Задержка — цикл `nop` на `2_000_000` итераций.
 
-## Прошивка
+## Сборка и прошивка
 
-DAPLink по SWD: SWDIO (PA13), SWCLK (PA14), GND, 3.3V. Модель чипа указывается явно — `STM32F411CEUx`, DAPLink сам её не определяет.
-
-Проверка пробника:
-```
-probe-rs list
-```
-
-Сборка и прошивка из каталога проекта:
 ```
 cargo build --release
 cargo run --release
 ```
 
-Runner в `.cargo/config.toml`:
-- `probe-rs download` — прошил и вышел, не висит в ожидании Ctrl+C.
-- `probe-rs run` — прошил и держит соединение для RTT-логов (`defmt`). Нужен для Embassy-проекта.
+`memory.x` и `.cargo/config.toml` — общие, лежат на уровне `F4/`. Runner в `.cargo/config.toml` должен быть `probe-rs download` — чтобы `cargo run` прошивал и сразу выходил, не висел в ожидании Ctrl+C.
