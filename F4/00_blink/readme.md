@@ -34,4 +34,4 @@ cargo build --release
 cargo run --release
 ```
 
-`memory.x` и `.cargo/config.toml` — общие, лежат на уровне `F4/`. Runner в `.cargo/config.toml` должен быть `probe-rs download` — чтобы `cargo run` прошивал и сразу выходил, не висел в ожидании Ctrl+C.
+`memory.x` и `.cargo/config.toml` — общие, лежат на уровне `F4/`.
