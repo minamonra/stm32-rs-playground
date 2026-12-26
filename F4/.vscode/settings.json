@@ -1,0 +1,17 @@
+{
+    // Указываем rust-analyzer, где лежит корневой Cargo.toml
+    "rust-analyzer.linkedProjects": [
+        "./Cargo.toml"
+    ],
+
+    // Явно задаем целевую архитектуру Cortex-M4F
+    "rust-analyzer.cargo.target": "thumbv7em-none-eabihf",
+
+    // Отключаем сборку тестов (в #![no_std] без настройки test-харнесса cargo check --all-targets падает)
+    "rust-analyzer.check.allTargets": false,
+
+    // Подсказки типов и параметров (очень удобно для понимания, что возвращают методы Embassy)
+    "editor.inlayHints.enabled": "offUnlessPressed"
+    //"rust-analyzer.inlayHints.typeHints.enable": true,
+    //"rust-analyzer.inlayHints.parameterHints.enable": true
+}

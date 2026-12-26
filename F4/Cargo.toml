@@ -4,7 +4,8 @@ members = [
     "00_blink",
     "01_blink_emb",
     "02_blink_btn",
-    "03_buttons_rtt"
+    "03_buttons_rtt",
+    "04_st7789_spi"
 ]
 
 [workspace.dependencies]
@@ -22,6 +23,13 @@ embassy-stm32 = { version = "0.6", features = ["stm32f411ce", "time-driver-any",
 embassy-time = { version = "0.5" }
 embassy-sync = "0.7"
 embassy-futures = "0.1"
+
+# Дисплей
+embedded-graphics = "0.8"
+embedded-hal-bus = "0.3"
+mipidsi = "0.9"
+static_cell = "2.1"
+
 
 [profile.release]
 panic = "abort"
